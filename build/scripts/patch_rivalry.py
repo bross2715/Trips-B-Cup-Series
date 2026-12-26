@@ -46,3 +46,4 @@ _rep("return '<div class=\"xb\"><div class=\"ovr\"><div class=\"big\"><small>'+(
 _rep("var bar=document.createElement('div');bar.className='sbar';var bars=","var tb=dh.querySelector('.rtab');if(tb){var ov_=OVR[{c:'all','1':'s1','2':'s2','3':'all'}[k]][car],tc=tier(ov_);tb.style.background=tc[0];tb.style.color=tc[1];tb.querySelector('b').textContent=ov_==null?'NR':ov_;tb.querySelector('span').textContent=k==='1'||k==='2'?'S'+k+' OVR':'OVR';}\n  var bar=document.createElement('div');bar.className='sbar';var bars=")
 _a="function xGame(car){";_i=h.index(_a);_j=h.index("return h;}",_i)
 h=h[:_j]+"return xFold('More ratings',h);}"+h[_j+len("return h;}"):]
+exec(open('scripts/patch_numbers.py').read())

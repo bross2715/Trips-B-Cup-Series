@@ -1483,8 +1483,14 @@ function paintLum(h){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),1
 var LOGOS={wm:'assets/4f005d473522.png',chal:'assets/4f005d473522.png',chase:'assets/a5478e545d7f.png',allstar:'assets/4f005d473522.png'};
 var ART={"27": "assets/03d8b319395d.jpg", "6": "assets/ede858f32797.jpg", "15": "assets/9922a5305ab0.jpg", "17": "assets/b3ea0b85e609.jpg", "9": "assets/80e509be5f97.jpg", "60": "assets/bcaa7aaa4951.jpg", "54": "assets/b50f9ad2bee8.jpg", "12": "assets/39d99d4a0db5.jpg", "20": "assets/3a381ba26898.jpg", "2": "assets/bc23547b71ef.jpg", "41": "assets/d79e1cd0e5dd.jpg", "48": "assets/70d9c731bd7d.jpg", "16": "assets/233357c6c80c.jpg", "51": "assets/70bb2eacb435.jpg", "77": "assets/a335ab392f19.jpg", "24": "assets/6fcb17133f36.jpg", "3": "assets/28385d7e2238.jpg", "8": "assets/9147518466c3.jpg", "5": "assets/7cd46e44fd9c.jpg", "1": "assets/668705e249b4.jpg", "71": "assets/c66e07166521.jpg", "19": "assets/a38d53ff62d6.jpg", "21": "assets/c5c599968b24.jpg", "34": "assets/1980f7456920.jpg", "4": "assets/14c68d5330e4.jpg", "43": "assets/4cb5542d4641.jpg", "11": "assets/1572bd320487.jpg", "10": "assets/6d72e7175d01.jpg", "42": "assets/c92e5b88dca2.jpg", "23": "assets/bb748556e61c.jpg", "35": "assets/e1c3974e73d2.jpg", "45": "assets/279e854f79c3.jpg", "22": "assets/bf446a618f25.jpg", "99": "assets/236efb900408.jpg", "7": "assets/7f6ceab4789e.jpg", "38": "assets/2d7998ab391e.jpg", "88": "assets/e0a68428bb64.jpg", "47": "assets/92f0d1c7655f.jpg", "13": "assets/59d00018256b.jpg", "87": "assets/80c7f2d204fb.jpg", "66": "assets/a20575ae78e7.jpg", "84": "assets/f41778e9d894.jpg", "50": "assets/209cf0809d76.jpg", "40": "assets/eb2b5855db5c.jpg", "78": "assets/18b6dcf94abb.jpg", "56": "assets/f6c47791d95b.jpg", "44": "assets/51c384272579.jpg", "01": "assets/88367bad09b8.jpg", "91": "assets/3eb5d359a5e1.jpg"};
 if(window.SN==='3'){(function(){var o=ART,a={};for(var k in M3.art){var v=M3.art[k];a[k]=v.charAt(0)==='@'?o[v.slice(1)]:v;}ART=a;})();}
+var HCARD={"01": "assets/88367bad09b8.jpg", "1": "assets/668705e249b4.jpg", "10": "assets/6d72e7175d01.jpg", "11": "assets/1572bd320487.jpg", "12": "assets/39d99d4a0db5.jpg", "13": "assets/59d00018256b.jpg", "15": "assets/9922a5305ab0.jpg", "16": "assets/233357c6c80c.jpg", "17": "assets/b3ea0b85e609.jpg", "19": "assets/a38d53ff62d6.jpg", "2": "assets/bc23547b71ef.jpg", "20": "assets/3a381ba26898.jpg", "21": "assets/c5c599968b24.jpg", "22": "assets/bf446a618f25.jpg", "23": "assets/bb748556e61c.jpg", "24": "assets/6fcb17133f36.jpg", "27": "assets/03d8b319395d.jpg", "3": "assets/28385d7e2238.jpg", "34": "assets/1980f7456920.jpg", "35": "assets/e1c3974e73d2.jpg", "38": "assets/2d7998ab391e.jpg", "4": "assets/14c68d5330e4.jpg", "40": "assets/eb2b5855db5c.jpg", "41": "assets/d79e1cd0e5dd.jpg", "42": "assets/c92e5b88dca2.jpg", "43": "assets/4cb5542d4641.jpg", "44": "assets/51c384272579.jpg", "45": "assets/279e854f79c3.jpg", "47": "assets/92f0d1c7655f.jpg", "48": "assets/70d9c731bd7d.jpg", "5": "assets/7cd46e44fd9c.jpg", "50": "assets/209cf0809d76.jpg", "51": "assets/70bb2eacb435.jpg", "54": "assets/b50f9ad2bee8.jpg", "56": "assets/f6c47791d95b.jpg", "6": "assets/ede858f32797.jpg", "60": "assets/bcaa7aaa4951.jpg", "66": "assets/a20575ae78e7.jpg", "7": "assets/7f6ceab4789e.jpg", "71": "assets/c66e07166521.jpg", "77": "assets/a335ab392f19.jpg", "78": "assets/18b6dcf94abb.jpg", "8": "assets/9147518466c3.jpg", "84": "assets/f41778e9d894.jpg", "87": "assets/80c7f2d204fb.jpg", "88": "assets/e0a68428bb64.jpg", "9": "assets/80e509be5f97.jpg", "91": "assets/3eb5d359a5e1.jpg", "99": "assets/236efb900408.jpg"};var ASN=null;
+function histCard(car,s){var hd=HIST.drivers[car]&&HIST.drivers[car]['s'+s];return hd?HCARD[String(hd.car).replace(/^[pn]/,'')]:null;}
+function artFor(car){
+  if(ASN&&ASN!==window.SN){if(ASN==='3'){var v=M3.art[M3.map[car]||car];if(v)return v.charAt(0)==='@'?ART[v.slice(1)]:v;}else{var u=histCard(car,ASN);if(u)return u;}}
+  return ART[car]||histCard(car,'2')||histCard(car,'1');}
+function withSeason(s,fn){var was=ASN;ASN=s==='c'?null:s;try{return fn();}finally{ASN=was;}}
 function chip(car,size){
-  if(ART[car]) return '<div class="plate art'+(size?' '+size:'')+'" style="background-image:url('+ART[car]+')"></div>';
+  var art_=artFor(car);if(art_) return '<div class="plate art'+(size?' '+size:'')+'" style="background-image:url('+art_+')"></div>';
   var d=byCar[car]||{plate:'dark',c1:'#999'}, pc=PAINT[car];
   var fbc=pc?(paintLum(pc)>0.6?'#111':'#fff'):(d.plate==='light'?'#15171a':d.c1);
   var img=CH[car]?'<img alt="#'+esc(car)+'" src="'+CH[car]+'">':'<span class="fb" style="color:'+fbc+'">'+esc(String(car).replace(/^[pn]/,''))+'</span>';
@@ -4174,7 +4180,8 @@ function pickSeason(s){if(s==='1'||s===window.SN){st.sn=s;render();return;}
   try{sessionStorage.setItem('sn',s);}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   location.reload();}
-function s1View(){var h='<div class="sec">Season 1 final standings</div>';
+function s1View(){return withSeason('1',s1Body);}
+function s1Body(){var h='<div class="sec">Season 1 final standings</div>';
   HIST.s1Stand.forEach(function(x){h+='<div class="rr" data-car="'+esc(x.pid)+'"><div class="rk">'+x.rank+'</div>'+chip(x.pid)+'<div><div class="n1">'+hName(x.pid)+'</div><div class="n2">'+(x.drove!==x.pid?'drove #'+String(x.drove).replace(/^p/,'')+' &middot; ':'')+x.wins+(x.wins===1?' win':' wins')+(x.type==='chase'?' &middot; Chase':'')+'</div></div><div class="rt"><div class="rating">'+x.pts+'</div></div></div>';});
   return h+'<div class="sec">Season 1 race winners</div><table><tr><th>Race</th><th>Track</th><th>Winner</th></tr>'+HIST.s1Races.map(function(r){return '<tr data-car="'+esc(r.win)+'"><td>'+r.n+'</td><td>'+esc(r.track)+'</td><td>'+hName(r.win)+'</td></tr>';}).join('')+'</table>';}
 if(window.SN==='3'){(function(){var m=M3.map,re=function(o){var r={};for(var k in o)r[m[k]||k]=o[k];return r;};
@@ -4245,7 +4252,7 @@ var LBNOTE={Finish:'Average finish, lower is better',Consistency:'Average finish
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-lbk]');if(!x||!XLB)return;e.stopPropagation();
   var box=x.closest('.xb'),l=x.getAttribute('data-lbk'),old=box.parentNode.querySelector('.xlbd'),same=old&&old.getAttribute('data-for')===l;if(old)old.remove();if(same)return;
   var d=document.createElement('div');d.className='xlbd';d.setAttribute('data-for',l);
-  d.innerHTML='<h5>'+l+' leader board</h5>'+(LBNOTE[l]?'<small>'+LBNOTE[l]+'</small>':'')+'<div class="lbsc"><table>'+XLB.rows[l].map(function(q){return '<tr class="'+(q.c===XLB.car?'me':'')+'" data-golink="d" data-to="'+esc(q.c)+'"><td>'+q.r+'</td><td>'+chip(q.c,'sm')+'</td><td>'+hName(q.c)+'</td><td class="r">'+q.txt+'</td></tr>';}).join('')+'</table></div>';
+  withSeason(XLB.k,function(){d.innerHTML='<h5>'+l+' leader board</h5>'+(LBNOTE[l]?'<small>'+LBNOTE[l]+'</small>':'')+'<div class="lbsc"><table>'+XLB.rows[l].map(function(q){return '<tr class="'+(q.c===XLB.car?'me':'')+'" data-golink="d" data-to="'+esc(q.c)+'"><td>'+q.r+'</td><td>'+chip(q.c,'sm')+'</td><td>'+hName(q.c)+'</td><td class="r">'+q.txt+'</td></tr>';}).join('')+'</table></div>';});
   box.parentNode.insertBefore(d,box.nextSibling);var m=d.querySelector('tr.me');if(m)d.querySelector('.lbsc').scrollTop=Math.max(0,m.offsetTop-90);},true);
 var DSC={},CARDK=null,CBASE=null;
 function remapSeason(src,m){var mk=function(c){return m[c]||c;},ko=function(o){if(!o)return o;var r={};for(var k in o)r[mk(k)]=o[k];return r;};
@@ -4258,8 +4265,8 @@ function seasonData(k,base){if(k===window.SN)return base;if(DSC[k])return DSC[k]
     d=Object.assign({},base,{races:XD.s1r,schedule:XD.hx['1'].t,trackTypes:tt,scheduleDates:[],allStar:null,totals:null,drivers:Object.keys(ids).map(function(c){return byCar[c]||{car:c,name:HIST.names[c]||c,tag:'',team:'',c1:'#2A2F35',c2:'#111',plate:'dark'};})});}
   else{d=JSON.parse(document.getElementById(k==='3'?'pace-data3':'pace-data').textContent);var m=M3.map;if(window.SN!=='3'){var inv={};for(var q in m)inv[m[q]]=q;m=inv;}remapSeason(d,m);}
   return DSC[k]=d;}
-function cardRestore(){if(!CBASE)return;D=CBASE.D;byCar=CBASE.byCar;LED_ON=CBASE.L;R=CBASE.R;st.n=CBASE.n;CBASE=null;}
-function cardTab(car,k){cardRestore();CARDK=k;if(k!==window.SN){var base=D,d=seasonData(k,base);CBASE={D:base,byCar:byCar,R:R,n:st.n,L:LED_ON};LED_ON=k!=='c'&&d.races.some(function(r){return !!r.ledN;});var by=Object.assign({},byCar);d.drivers.forEach(function(x){if(!by[x.car])by[x.car]=x;});D=d;byCar=by;R=d.races.length;st.n=R;}
+function cardRestore(){ASN=null;if(!CBASE)return;D=CBASE.D;byCar=CBASE.byCar;LED_ON=CBASE.L;R=CBASE.R;st.n=CBASE.n;CBASE=null;}
+function cardTab(car,k){cardRestore();CARDK=k;ASN=k==='c'?null:k;if(k!==window.SN){var base=D,d=seasonData(k,base);CBASE={D:base,byCar:byCar,R:R,n:st.n,L:LED_ON};LED_ON=k!=='c'&&d.races.some(function(r){return !!r.ledN;});var by=Object.assign({},byCar);d.drivers.forEach(function(x){if(k==='2'||k==='3'||!by[x.car])by[x.car]=x;else if(k==='1'&&FAM.indexOf(x.car)<0)by[x.car]=Object.assign({},by[x.car],{tag:'',team:''});});D=d;byCar=by;R=d.races.length;st.n=R;}
   detail(car,true);document.getElementById('sheet').scrollTop=0;}
 function cardExtras(car){var sh=document.getElementById('sheet'),dh=sh.querySelector('.dh');if(!dh)return;var k=CARDK||'c';
   var live=document.createElement('div');while(dh.nextSibling)live.appendChild(dh.nextSibling);
@@ -4279,12 +4286,13 @@ function cardExtras(car){var sh=document.getElementById('sheet'),dh=sh.querySele
   if(k==='c'&&!CBASE){cardTab(car,'c');return;}
   [['c','Career'],['3','Season 3'],['2','Season 2'],['1','Season 1']].forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-k',x[0]);b.textContent=x[1];b.className=x[0]===k?'on':'';b.onclick=function(){cardTab(car,x[0]);};bar.appendChild(b);});
   sh.appendChild(bar);sh.appendChild(bars);sh.appendChild(pane);sh.appendChild(live);}
-function d500Strip(){return '<div class="sec">Daytona 500 champions</div><div class="d5">'+XD.d500.map(function(x){return '<div data-car="'+esc(x[1])+'"><small>Season '+x[0]+'</small>'+chip(x[1])+'<b>'+hName(x[1]).replace(/ #\d+$/,'')+'</b></div>';}).join('')+'</div>';}
+function d500Strip(){return '<div class="sec">Daytona 500 champions</div><div class="d5">'+XD.d500.map(function(x){return '<div data-car="'+esc(x[1])+'"><small>Season '+x[0]+'</small>'+withSeason(x[0],function(){return chip(x[1]);})+'<b>'+hName(x[1]).replace(/ #\d+$/,'')+'</b></div>';}).join('')+'</div>';}
 var FAM=['27','15','13'];
 function rvScopes(k){return k==='c'?['1','2','3']:[k];}
 function rvRaces(k){var out=[];rvScopes(k).forEach(function(s){var x=XD.hx[s];x.t.forEach(function(t,i){var f={};FAM.forEach(function(c){var v=(x.f[c]||[])[i];if(v)f[c]=v;});out.push({s:s,n:i+1,t:t,f:f});});});return out;}
 function rvStat(k,c,R){var f=R.map(function(r){return r.f[c];}).filter(Boolean);if(!f.length)return null;var sw=null,ml=0;rvScopes(k).forEach(function(s){var v=XD.x[s][c];if(s!=='1')sw=(sw||0)+(v&&v[0]||0);ml+=v?v[1]:0;});var q=xStats(f);q.sw=sw;q.ml=ml;q.ll=null;if(k==='3'||k==='c'){var v3=XD.x['3'][c];q.ll=v3&&v3[2]||0;}return q;}
-function rivalPage(){var k=st.rv||window.SN,R=rvRaces(k),S={};FAM.forEach(function(c){S[c]=rvStat(k,c,R);});
+function rivalPage(){return withSeason(st.rv||window.SN,rivalBody);}
+function rivalBody(){var k=st.rv||window.SN,R=rvRaces(k),S={};FAM.forEach(function(c){S[c]=rvStat(k,c,R);});
   var who=FAM.filter(function(c){return S[c];});
   var h='<div class="vb">'+[['3','Season 3'],['2','Season 2'],['1','Season 1'],['c','All time']].map(function(x){return '<button data-rv="'+x[0]+'" class="'+(k===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>';
   function row(l,get,low,fmt){var v=who.map(function(c){return get(c);}),n=v.filter(function(x){return x!=null;});if(!n.length)return '';var best=low?Math.min.apply(null,n):Math.max.apply(null,n);
