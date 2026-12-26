@@ -68,9 +68,14 @@ for i_,x_ in enumerate(_ix):
     fin_={p_:a[i_] for p_,a in HX['1']['f'].items() if a[i_]}
     m_=str(x_.get('mll',''))
     _s1r.append({'n':i_+1,'track':_nt(x_['track']),'field':len(fin_),'fin':fin_,'stages':[],'mll':_mll.get(m_,''),'pts':{},'sp':{}})
+for r_ in json.load(open('s3_results.json'))['races']:
+    for c_,n_ in (r_.get('ledN') or {}).items():
+        v_=_X['3'].setdefault(pid[c_],[0,0])
+        if len(v_)<3: v_.append(0)
+        v_[2]+=n_
 XD=json.dumps({'s1r':_s1r,'x':_X,'hx':HX,'fin':_final,'d500':_d500,'sched':sched},separators=(',',':'))
 css='''<style>[data-rsub]{display:none!important}
-.xb{margin:8px 14px 2px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;display:grid;gap:9px;background:rgba(255,255,255,.03)}.xb .ovr{display:flex;gap:12px;align-items:center;margin:0;padding:0;background:none;border:0}.xb .ovr .big{flex:0 0 76px;text-align:center}.xb .ovr .atts{flex:1;display:grid;gap:8px}.xb small{color:var(--mut);font-size:11px}.xb .att{grid-template-columns:78px 1fr 30px;gap:6px}.sbar{display:flex;gap:6px;padding:12px 14px 4px}.sbar button{flex:1;font:700 12px var(--hd);letter-spacing:1px;text-transform:uppercase;padding:10px 4px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mut)}.sbar button.on{color:#fff;border-color:#19b8b2;background:rgba(25,184,178,.16)}
+.xb{margin:8px 14px 2px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;display:grid;gap:9px;background:rgba(255,255,255,.03)}.xb .ovr{display:flex;gap:12px;align-items:center;margin:0;padding:0;background:none;border:0}.xb .ovr .big{flex:0 0 76px;text-align:center}.xb .ovr .atts{flex:1;display:grid;gap:8px}.xb .att[data-lbk]{cursor:pointer}.xlbd{margin:8px 14px;padding:10px;border:1px solid rgba(25,184,178,.5);border-radius:12px}.xlbd h5{margin:0 0 4px;font:700 13px var(--hd);letter-spacing:1px;text-transform:uppercase}.xlbd small{color:var(--mut);font-size:11px}.xlbd .lbsc{max-height:320px;overflow-y:auto;position:relative}.xlbd table{display:table!important;width:100%!important;font-size:13px}.xlbd tbody{display:table-row-group!important;width:100%}.xlbd td{padding:4px;white-space:nowrap}.xlbd td:nth-child(3){width:100%!important}.xlbd td:last-child{text-align:right}.xlbd tr{cursor:pointer}.xlbd tr.me{background:rgba(25,184,178,.22);font-weight:700}.xb small{color:var(--mut);font-size:11px}.xb .att{grid-template-columns:78px 1fr 30px;gap:6px}.sbar{display:flex;gap:6px;padding:12px 14px 4px}.sbar button{flex:1;font:700 12px var(--hd);letter-spacing:1px;text-transform:uppercase;padding:10px 4px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mut)}.sbar button.on{color:#fff;border-color:#19b8b2;background:rgba(25,184,178,.16)}
 .xp{padding:4px 14px 18px}.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xt{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;background:#12161a}.xt small{display:block;font:700 10px var(--hd);letter-spacing:1px;text-transform:uppercase;color:var(--mut)}.xt b{font:italic 800 24px var(--hd);color:#fff}
 .xm{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#12161a;color:#fff;margin-top:8px;overflow:hidden}.xm summary{padding:12px;font:700 13px var(--hd);letter-spacing:1px;text-transform:uppercase;cursor:pointer}.xm .in{padding:0 12px 12px}.xm table{width:100%;font-size:13px}
 .prv{margin:10px 0}.xm td{padding:4px 2px}.d5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.d5>div{border:1px solid rgba(255,201,51,.45);border-radius:12px;padding:10px 4px;text-align:center;background:rgba(255,201,51,.07);display:flex;flex-direction:column;align-items:center;gap:6px}.d5 small{font:700 10px var(--hd);letter-spacing:1px;color:#ffc933;text-transform:uppercase}.d5 b{font:italic 800 14px var(--hd);text-transform:uppercase}</style>'''
@@ -79,7 +84,7 @@ sub('data-t="wade">Wade Tanner','data-t="trk">Track History</button><button data
 jsX=r'''if(window.SN==='3'){(function(){var m=M3.map,re=function(o){var r={};for(var k in o)r[m[k]||k]=o[k];return r;};
   ['1','2','3'].forEach(function(s){XD.hx[s].f=re(XD.hx[s].f);XD.x[s]=re(XD.x[s]);XD.fin[s]=re(XD.fin[s]);});XD.s1r.forEach(function(r){r.fin=re(r.fin);r.mll=m[r.mll]||r.mll;});XD.d500.forEach(function(x){x[1]=m[x[1]]||x[1];});})();}
 function xStats(f){var a=f.filter(Boolean);return a.length?{st:a.length,w:a.filter(function(v){return v===1;}).length,t5:a.filter(function(v){return v<=5;}).length,t10:a.filter(function(v){return v<=10;}).length,avg:a.reduce(function(p,v){return p+v;},0)/a.length,best:Math.min.apply(null,a)}:null;}
-function xExtra(car,list){var sw=null,ml=0;list.forEach(function(s){var v=XD.x[s][car];if(v){if(v[0]!=null)sw=(sw||0)+v[0];ml+=v[1];}else if(s!=='1')sw=sw||0;});return (sw!=null?xTile('Stage wins',sw):'')+xTile('Most laps led',ml);}
+function xExtra(car,list){var sw=null,ml=0;list.forEach(function(s){var v=XD.x[s][car];if(v){if(v[0]!=null)sw=(sw||0)+v[0];ml+=v[1];}else if(s!=='1')sw=sw||0;});var ll=null;if(list.indexOf('3')>=0){ll=0;var v3=XD.x['3'][car];if(v3)ll=v3[2]||0;}return (ll!=null?xTile('Laps led',ll):'')+(sw!=null?xTile('Stage wins',sw):'')+xTile('Most laps led',ml);}
 function xTile(l,v){return '<div class="xt"><small>'+l+'</small><b>'+v+'</b></div>';}
 function xGrid(s,extra){return '<div class="xg">'+(extra||'')+xTile('Starts',s.st)+xTile('Wins',s.w)+xTile('Top 5',s.t5)+xTile('Top 10',s.t10)+xTile('Avg finish',s.avg.toFixed(1))+xTile('Best','P'+s.best)+'</div>';}
 function xFold(t,body,open){return '<details class="xm"'+(open?' open':'')+'><summary>'+t+'</summary><div class="in">'+body+'</div></details>';}
@@ -121,19 +126,31 @@ function homeLayout(){if(st.tab!=='tower'||st.sn==='1')return;var m=document.get
   var d=m.querySelector('.d5');if(d){if(d.previousElementSibling)m.appendChild(d.previousElementSibling);m.appendChild(d);}
   if(window.SN==='3'&&XD.hx['3'].t.length<2){var c=m.querySelectorAll('.cards > .card');if(c.length===4){c[2].remove();c[3].remove();}}}
 function xBars(car,k){var list=k==='c'?['1','2','3']:[k],all={},ran=0;
-  list.forEach(function(s){ran+=XD.hx[s].t.length;Object.keys(XD.hx[s].f).forEach(function(c){var o=all[c]||(all[c]={f:[],sw:0,ml:0}),v=XD.x[s][c];o.f=o.f.concat(XD.hx[s].f[c].filter(Boolean));if(v){o.sw+=v[0]||0;o.ml+=v[1];}});});
+  list.forEach(function(s){ran+=XD.hx[s].t.length;Object.keys(XD.hx[s].f).forEach(function(c){var o=all[c]||(all[c]={f:[],sw:0,ml:0,ll:0}),v=XD.x[s][c];o.f=o.f.concat(XD.hx[s].f[c].filter(Boolean));if(v){o.sw+=v[0]||0;o.ml+=v[1];o.ll+=v[2]||0;}});});
   var me=all[car];if(!me||!me.f.length)return '';
   var min=Math.min(5,ran);if(me.f.length<min)return '<div class="xb"><small>Rating bars show after '+min+' starts.</small></div>';
   var ids=Object.keys(all).filter(function(c){return all[c].f.length>=min;});
   function share(o,m){return o.f.filter(function(v){return v<=m;}).length/o.f.length;}
   function mean(o){return o.f.reduce(function(a,v){return a+v;},0)/o.f.length;}
-  function row(l,fn,open){var mine=fn(me),r=1+ids.filter(function(c){return fn(all[c])>mine+1e-9;}).length,p=ids.length>1?(ids.length-r)/(ids.length-1):1,col=ptColor(p),t=r%100,o=r+((t>10&&t<14)?'th':['th','st','nd','rd'][r%10]||'th');
-    if(mine===0&&l!=='Finish'&&l!=='Consistency')return '<div class="att"><span>'+l+'</span><i></i><b style="color:var(--mut)">0</b></div>';
-    return '<div class="att"'+(open?' data-xl="'+esc(car)+'|'+k+'|'+open+'" style="cursor:pointer"':'')+'><span>'+l+'</span><i><u style="width:'+Math.round(40+p*59)+'%;background:'+col+'"></u></i><b style="color:'+col+'">'+o+'</b></div>';}
+  XLB={car:car,k:k,n:ids.length,rows:{}};
+  function row(l,fn,open,show){var mine=fn(me),r=1+ids.filter(function(c){return fn(all[c])>mine+1e-9;}).length,p=ids.length>1?(ids.length-r)/(ids.length-1):1,col=ptColor(p);
+    var list=ids.map(function(c){var v=fn(all[c]);return {c:c,v:v,txt:show?show(all[c]):v};}).sort(function(a,b){return b.v-a.v;});
+    list.forEach(function(q){q.r=1+list.filter(function(z){return z.v>q.v+1e-9;}).length;});XLB.rows[l]=list;
+    var zero=mine===0&&l!=='Finish'&&l!=='Consistency';
+    return '<div class="att" data-lbk="'+l+'"><span>'+l+'</span><i>'+(zero?'':'<u style="width:'+Math.round(40+p*59)+'%;background:'+col+'"></u>')+'</i><b style="color:'+(zero?'var(--mut)':col)+'">'+(zero?'0':ordS(r))+'</b></div>';}
+  function pct(m){return function(o){var n=o.f.filter(function(v){return v<=m;}).length;return n+' &middot; '+Math.round(100*n/o.f.length)+'%';};}
   var src={c:'all','1':'s1','2':'s2','3':'all'}[k],o_=OVR[src]&&OVR[src][car];
-  var rows=row('Finish',function(o){return -mean(o);},'st')+row('Wins',function(o){return o.f.filter(function(v){return v===1;}).length;},'w')+row('Top 5',function(o){return share(o,5);},'t5')+row('Top 10',function(o){return share(o,10);},'t10')+row('Consistency',function(o){var m=mean(o);return -(m+Math.sqrt(o.f.reduce(function(a,v){return a+(v-m)*(v-m);},0)/o.f.length));})+(k==='1'?'':row('Stages',function(o){return o.sw;}))+row('Most led',function(o){return o.ml;});
+  var rows=row('Finish',function(o){return -mean(o);},'st',function(o){return mean(o).toFixed(1)+' avg';})+row('Wins',function(o){return o.f.filter(function(v){return v===1;}).length;},'w')+row('Top 5',function(o){return share(o,5);},'t5',pct(5))+row('Top 10',function(o){return share(o,10);},'t10',pct(10))+row('Consistency',function(o){var m=mean(o);return -(m+Math.sqrt(o.f.reduce(function(a,v){return a+(v-m)*(v-m);},0)/o.f.length));},null,function(o){var m=mean(o);return (m+Math.sqrt(o.f.reduce(function(a,v){return a+(v-m)*(v-m);},0)/o.f.length)).toFixed(1);})+(k==='1'?'':row('Stages',function(o){return o.sw;}))+row('Most led',function(o){return o.ml;})+(k==='3'||k==='c'?row('Laps led',function(o){return o.ll;}):'');
   var hd=HIST.drivers[car]&&HIST.drivers[car]['s'+k],drove=hd&&String(hd.car).replace(/^[pn]/,'')!==String(car).replace(/^[pn]/,'')?' &middot; drove #'+String(hd.car).replace(/^[pn]/,''):'';
-  return '<div class="xb"><div class="ovr"><div class="big"><small>'+(k==='c'?'CAREER':'SEASON '+k)+' OVR</small>'+(o_==null?'NR':o_)+'</div><div class="atts">'+rows+'</div></div><small>Rank out of '+ids.length+' drivers'+drove+'</small></div>';}
+  return '<div class="xb"><div class="ovr"><div class="big"><small>'+(k==='c'?'CAREER':'SEASON '+k)+' OVR</small>'+(o_==null?'NR':o_)+'</div><div class="atts">'+rows+'</div></div><small>Tap a bar for the leader board &middot; '+ids.length+' drivers'+drove+(k==='c'?' &middot; laps led counted from Season 3':'')+'</small></div>';}
+var XLB=null;
+function ordS(r){var t=r%100;return r+((t>10&&t<14)?'th':['th','st','nd','rd'][r%10]||'th');}
+var LBNOTE={Finish:'Average finish, lower is better',Consistency:'Average finish plus the spread, lower is better'};
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-lbk]');if(!x||!XLB)return;e.stopPropagation();
+  var box=x.closest('.xb'),l=x.getAttribute('data-lbk'),old=box.parentNode.querySelector('.xlbd'),same=old&&old.getAttribute('data-for')===l;if(old)old.remove();if(same)return;
+  var d=document.createElement('div');d.className='xlbd';d.setAttribute('data-for',l);
+  d.innerHTML='<h5>'+l+' leader board</h5>'+(LBNOTE[l]?'<small>'+LBNOTE[l]+'</small>':'')+'<div class="lbsc"><table>'+XLB.rows[l].map(function(q){return '<tr class="'+(q.c===XLB.car?'me':'')+'" data-golink="d" data-to="'+esc(q.c)+'"><td>'+q.r+'</td><td>'+chip(q.c,'sm')+'</td><td>'+hName(q.c)+'</td><td class="r">'+q.txt+'</td></tr>';}).join('')+'</table></div>';
+  box.parentNode.insertBefore(d,box.nextSibling);var m=d.querySelector('tr.me');if(m)d.querySelector('.lbsc').scrollTop=Math.max(0,m.offsetTop-90);},true);
 var DSC={},CARDK=null,CBASE=null;
 function remapSeason(src,m){var mk=function(c){return m[c]||c;},ko=function(o){if(!o)return o;var r={};for(var k in o)r[mk(k)]=o[k];return r;};
   src.drivers.forEach(function(d){d.car=mk(d.car);});
@@ -143,10 +160,10 @@ function seasonData(k,base){if(k===window.SN)return base;if(DSC[k])return DSC[k]
     base.drivers.forEach(function(x){by[x.car]=x;});d=Object.assign({},base,{races:all,schedule:sc,trackTypes:tt,scheduleDates:[],allStar:null,totals:null,drivers:Object.keys(by).map(function(c){return by[c];})});return DSC[k]=d;}
   if(k==='1'){var ids={},tt={},seen=base.trackTypes||{};XD.s1r.forEach(function(r){Object.keys(r.fin).forEach(function(c){ids[c]=1;});tt[r.track]=seen[r.track]||ttyOf(r.track);});
     d=Object.assign({},base,{races:XD.s1r,schedule:XD.hx['1'].t,trackTypes:tt,scheduleDates:[],allStar:null,totals:null,drivers:Object.keys(ids).map(function(c){return byCar[c]||{car:c,name:HIST.names[c]||c,tag:'',team:'',c1:'#2A2F35',c2:'#111',plate:'dark'};})});}
-  else{d=JSON.parse(document.getElementById(k==='3'?'pace-data3':'pace-data').textContent);var m=M3.map;if(window.SN!=='3'){var inv={};for(var q in m)inv[m[q]]=q;m=inv;}remapSeason(d,m);if(!LED_ON)d.races.forEach(function(r){delete r.ledN;delete r.ledLaps;delete r.ledNote;delete r.led;});}
+  else{d=JSON.parse(document.getElementById(k==='3'?'pace-data3':'pace-data').textContent);var m=M3.map;if(window.SN!=='3'){var inv={};for(var q in m)inv[m[q]]=q;m=inv;}remapSeason(d,m);}
   return DSC[k]=d;}
-function cardRestore(){if(!CBASE)return;D=CBASE.D;byCar=CBASE.byCar;R=CBASE.R;st.n=CBASE.n;CBASE=null;}
-function cardTab(car,k){cardRestore();CARDK=k;if(k!==window.SN){var base=D,d=seasonData(k,base);CBASE={D:base,byCar:byCar,R:R,n:st.n};var by=Object.assign({},byCar);d.drivers.forEach(function(x){if(!by[x.car])by[x.car]=x;});D=d;byCar=by;R=d.races.length;st.n=R;}
+function cardRestore(){if(!CBASE)return;D=CBASE.D;byCar=CBASE.byCar;LED_ON=CBASE.L;R=CBASE.R;st.n=CBASE.n;CBASE=null;}
+function cardTab(car,k){cardRestore();CARDK=k;if(k!==window.SN){var base=D,d=seasonData(k,base);CBASE={D:base,byCar:byCar,R:R,n:st.n,L:LED_ON};LED_ON=k!=='c'&&d.races.some(function(r){return !!r.ledN;});var by=Object.assign({},byCar);d.drivers.forEach(function(x){if(!by[x.car])by[x.car]=x;});D=d;byCar=by;R=d.races.length;st.n=R;}
   detail(car,true);document.getElementById('sheet').scrollTop=0;}
 function cardExtras(car){var sh=document.getElementById('sheet'),dh=sh.querySelector('.dh');if(!dh)return;var k=CARDK||'c';
   var live=document.createElement('div');while(dh.nextSibling)live.appendChild(dh.nextSibling);
@@ -203,6 +220,12 @@ h=h.replace(_m,_m+'cardRestore();',1)
 _m="detail=function(c){CURSH=['car',c];_detail(c);push();};"
 assert _m in h
 h=h.replace(_m,"detail=function(c,keep){CURSH=['car',c];_detail(c,keep);if(!keep)push();};",1)
+# one laps-led box, and a plain note about when counting began
+_a="+chipS(x.ledCounted?x.ledMost:'N/A','Most led','ledm')+'</div>'"
+assert _a in h
+h=h.replace(_a,"+'</div>'")
+h=h.replace("grid-template-columns:repeat(2,1fr)\">'+chipS(x.ledCounted","grid-template-columns:1fr\">'+chipS(x.ledCounted")
+h=h.replace("This league records who led the most laps, not lap counts.","Lap counts are recorded from Season 3 on.")
 # Tracks tab: one tile per race, so a track visited twice shows both
 _m="sched.forEach(function(t){\n    var ri=-1; for(var k=0;k<N;k++){ if(D.races[k]&&D.races[k].track===t){ri=k;break;} }\n"
 assert _m in h,'tracks loop'

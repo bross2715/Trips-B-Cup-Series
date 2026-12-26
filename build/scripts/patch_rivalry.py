@@ -6,7 +6,7 @@ def _rep(a,b):
 _js=r'''var FAM=['27','15','13'];
 function rvScopes(k){return k==='c'?['1','2','3']:[k];}
 function rvRaces(k){var out=[];rvScopes(k).forEach(function(s){var x=XD.hx[s];x.t.forEach(function(t,i){var f={};FAM.forEach(function(c){var v=(x.f[c]||[])[i];if(v)f[c]=v;});out.push({s:s,n:i+1,t:t,f:f});});});return out;}
-function rvStat(k,c,R){var f=R.map(function(r){return r.f[c];}).filter(Boolean);if(!f.length)return null;var sw=null,ml=0;rvScopes(k).forEach(function(s){var v=XD.x[s][c];if(s!=='1')sw=(sw||0)+(v&&v[0]||0);ml+=v?v[1]:0;});var q=xStats(f);q.sw=sw;q.ml=ml;return q;}
+function rvStat(k,c,R){var f=R.map(function(r){return r.f[c];}).filter(Boolean);if(!f.length)return null;var sw=null,ml=0;rvScopes(k).forEach(function(s){var v=XD.x[s][c];if(s!=='1')sw=(sw||0)+(v&&v[0]||0);ml+=v?v[1]:0;});var q=xStats(f);q.sw=sw;q.ml=ml;q.ll=null;if(k==='3'||k==='c'){var v3=XD.x['3'][c];q.ll=v3&&v3[2]||0;}return q;}
 function rivalPage(){var k=st.rv||window.SN,R=rvRaces(k),S={};FAM.forEach(function(c){S[c]=rvStat(k,c,R);});
   var who=FAM.filter(function(c){return S[c];});
   var h='<div class="vb">'+[['3','Season 3'],['2','Season 2'],['1','Season 1'],['c','All time']].map(function(x){return '<button data-rv="'+x[0]+'" class="'+(k===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>';
@@ -17,7 +17,7 @@ function rivalPage(){var k=st.rv||window.SN,R=rvRaces(k),S={};FAM.forEach(functi
     (k==='c'?'':row('Points place',function(c){return fin(c,0);},true)+row(k==='1'?'Chase points':'Points',function(c){return fin(c,1);}))+
     row('Starts',function(c){return S[c].st;})+row('Wins',function(c){return S[c].w;})+row('Top 5',function(c){return S[c].t5;})+row('Top 10',function(c){return S[c].t10;})+
     row('Avg finish',function(c){return S[c].avg;},true,function(x){return x.toFixed(1);})+row('Best finish',function(c){return S[c].best;},true,function(x){return 'P'+x;})+
-    row('Stage wins',function(c){return S[c].sw;})+row('Most laps led',function(c){return S[c].ml;})+'</table>';
+    row('Stage wins',function(c){return S[c].sw;})+row('Most laps led',function(c){return S[c].ml;})+row(k==='c'?'Laps led (S3 on)':'Laps led',function(c){return S[c].ll;})+'</table>';
   var pairs=[['27','15'],['27','13'],['15','13']],hh='';
   pairs.forEach(function(p){var a=0,b=0;R.forEach(function(r){if(r.f[p[0]]&&r.f[p[1]]){if(r.f[p[0]]<r.f[p[1]])a++;else b++;}});if(!a&&!b)return;
     hh+='<div class="rvh"><span data-car="'+p[0]+'">'+chip(p[0],'sm')+'</span><b class="'+(a>b?'rvb':'')+'">'+a+'</b><i><u style="width:'+Math.round(100*a/(a+b))+'%"></u></i><b class="'+(b>a?'rvb':'')+'">'+b+'</b><span data-car="'+p[1]+'">'+chip(p[1],'sm')+'</span></div>';});

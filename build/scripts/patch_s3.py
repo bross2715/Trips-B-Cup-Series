@@ -42,7 +42,7 @@ races=[];totals=[];cum={}
 for r,raw in zip(done,R):
     pts={c:p for c,p,sp,m in r['res']}
     for c,v in pts.items(): cum[c]=cum.get(c,0)+v
-    races.append({'n':r['n'],'track':r['track'],'field':len(r['res']),'fin':{c:i+1 for i,(c,*_) in enumerate(r['res'])},'stages':[raw['s1'],raw['s2']],'mll':raw.get('mll'),'pts':pts,'sp':{c:sp for c,p,sp,m in r['res'] if sp}})
+    races.append({'n':r['n'],'track':r['track'],'field':len(r['res']),'fin':{c:i+1 for i,(c,*_) in enumerate(r['res'])},'stages':[raw['s1'],raw['s2']],'mll':raw.get('mll'),'ledN':raw.get('ledN'),'ledLaps':raw.get('ledLaps'),'pts':pts,'sp':{c:sp for c,p,sp,m in r['res'] if sp}})
     totals.append(dict(cum))
 assert races, 'Season 3 needs at least one race'
 drivers=[d for d in drivers if d['car'] in entered]

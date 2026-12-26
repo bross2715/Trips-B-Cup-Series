@@ -69,7 +69,7 @@ call="0 to 100 from finishes only: 45% average finish, 20% top 5 rate, 15% win r
 h,n=re.subn(r"var h='<div class=\"call\"><b>Driver Rating</b> runs 0 to 100.*?</div>';",lambda m:"var h='<div class=\"call\"><b>Driver Rating</b> is "+call+" The green or red number is the change since the previous race.</div>';",h,count=1,flags=re.S);assert n==1
 h,n=re.subn(r'"rating": "<b>Driver rating</b>[^"]*"',lambda m:'"rating": "<b>Driver rating</b> is '+call+'"',h);assert n>=1
 sub("rec('Wins / Poles / Fastest laps',x.wins+' / '+x.poles+' / '+x.fl,null)","rec('Wins',x.wins,null)")
-sub("var LED_ON=!/[?&]led=0/.test(location.search);","var LED_ON=false;")
+sub("var LED_ON=!/[?&]led=0/.test(location.search);","var LED_ON=D.races.some(function(r){return !!r.ledN;})&&!/[?&]led=0/.test(location.search);")
 sub("if (n < 5) return null;","if (n < 12) return null;")
 sub('</body>',r'''<script>(function(){var s=document.getElementById('sheet'),re=/^\s*(Start\b|Avg start|Qualifying|Best race lap|Speed rank|Vs speed|Laps? |Time|Spots gained|Off fastest|Fastest lap)/i;
 function clean(){Array.prototype.forEach.call(s.querySelectorAll('.st>div,.mini>span,.r4>div'),function(e){var l=e.querySelector('span')&&!e.matches('span')?e.querySelector('span'):e;if(re.test(l.textContent))e.style.display='none';});}
