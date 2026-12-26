@@ -47,3 +47,4 @@ _rep("var bar=document.createElement('div');bar.className='sbar';var bars=","var
 _a="function xGame(car){";_i=h.index(_a);_j=h.index("return h;}",_i)
 h=h[:_j]+"return xFold('More ratings',h);}"+h[_j+len("return h;}"):]
 exec(open('scripts/patch_numbers.py').read())
+exec(open('scripts/patch_trophy.py').read())
