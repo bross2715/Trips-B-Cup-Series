@@ -6,9 +6,9 @@ def _rep(a,b):
     h=h.replace(a,b,1)
 _t={k:'data:image/webp;base64,'+base64.b64encode(open('trophies/%s.webp'%k,'rb').read()).decode() for k in ('daytona500','coke600','brickyard400','southern500')}
 _js='var TIMG='+json.dumps(_t)+''';
-// Darlington runs twice a season: the Southern 500 is the second one (the Chase opener)
-var JEWELS=[{k:'daytona500',n:'Daytona 500',t:'Daytona'},{k:'coke600',n:'Coca-Cola 600',t:'Charlotte'},{k:'brickyard400',n:'Brickyard 400',t:'Indianapolis'},{k:'southern500',n:'Southern 500',t:'Darlington',last:1}];
-function jewelRace(j,s){var t=s==='3'?XD.sched:XD.hx[s].t,i=j.last?t.lastIndexOf(j.t):t.indexOf(j.t);if(i<0)return null;var w=null,f=XD.hx[s].f;if(i<XD.hx[s].t.length)Object.keys(f).forEach(function(p){if(f[p][i]===1)w=p;});return {s:s,n:i+1,w:w};}
+// Crown jewel = the first race of the season at that track
+var JEWELS=[{k:'daytona500',n:'Daytona 500',t:'Daytona'},{k:'coke600',n:'Coca-Cola 600',t:'Charlotte'},{k:'brickyard400',n:'Brickyard 400',t:'Indianapolis'},{k:'southern500',n:'Southern 500',t:'Darlington'}];
+function jewelRace(j,s){var t=s==='3'?XD.sched:XD.hx[s].t,i=t.indexOf(j.t);if(i<0)return null;var w=null,f=XD.hx[s].f;if(i<XD.hx[s].t.length)Object.keys(f).forEach(function(p){if(f[p][i]===1)w=p;});return {s:s,n:i+1,w:w};}
 function champOf(s){if(s==='3')return null;var f=XD.fin[s];return Object.keys(f).filter(function(p){return f[p][0]===1;})[0]||null;}
 function jewelsOf(car,k){var out=[];(k==='c'?['3','2','1']:[k]).forEach(function(s){if(champOf(s)===car)out.push({s:s,champ:1});JEWELS.forEach(function(j){var r=jewelRace(j,s);if(r&&r.w===car)out.push({s:s,j:j});});});return out;}
 function trWho(s,p){return '<div class="trw" data-car="'+esc(p)+'"><small>S'+s+'</small>'+withSeason(s,function(){return chip(p,'sm');})+'<b>'+hName(p).replace(/ #\\d+$/,'')+'</b></div>';}
