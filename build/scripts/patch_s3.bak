@@ -1,0 +1,54 @@
+# Season 3 preview view (schedule + new entries so far), inside the History tab
+import base64,json
+def uri(c): return 'data:image/jpeg;base64,'+base64.b64encode(open('cards/s3/%s.jpg'%c,'rb').read()).decode()
+sched=['Daytona','Homestead','Phoenix','Atlanta','Richmond','Las Vegas','Bristol','Nashville','North Wilkesboro','Darlington','Dover','Sonoma','Talladega','Martinsville','New Hampshire','Michigan','San Diego','Kansas','Pocono','Daytona','Chicagoland','Iowa','Indianapolis','Gateway','COTA','Texas','Darlington','Bristol','Charlotte','Watkins Glen','Talladega','Martinsville','Michigan','Richmond','Phoenix','Atlanta']
+assert len(sched)==36
+exec(open('scripts/s3_entries.py').read())
+for a,b in [('Ky. Busch','K. Busch'),('A.J. Allmendinger','A. Allmendinger'),('J.J. Yeley','J. Yeley'),('B.J. McLeod','B. McLeod'),('D. Su\u00e1rez','D. Suarez')]:
+    E3=[(c,b if n==a else n,t) for c,n,t in E3]   # keep the spelling already used in history
+E3+=[(c,'B. Ross','Trips B Racing') for c in ('13','15','27')]
+E3.sort(key=lambda e:int(e[0]))
+NOTE={'D. Suarez':'New number','S. van Gisbergen':'New number','C. Zilisch':'New number &middot; Rookie eligible'}
+for n in ('J. Love','A. Hill','C. Smith','C. Finchum','C. Heim','D. Dye','K. Magnussen'): NOTE[n]='New to TBCS'
+import os
+S3={'e':[{'c':c,'n':n,'t':t,'s':NOTE.get(n,''),'img':uri(c) if os.path.exists('cards/s3/%s.jpg'%c) else None} for c,n,t in E3],'r':sched}
+E=[x for x in S3['e'] if x['n']!='J. Love']
+for x in E: x['id']='78M' if x['n']=='B. McLeod' else x['c']
+assert len(E)==51 and len({x['id'] for x in E})==51
+S3['e']=E
+exec(open('scripts/s3_score.py').read())
+S3['st'],S3['done']=score(E,sched)
+js3='var S3='+json.dumps(S3,separators=(',',':'))+''';
+function s3By(id){return S3.e.filter(function(x){return x.id===id;})[0];}
+function s3Plate(x){return x.img?'<div class="plate art" style="background-image:url('+x.img+')"></div>':chip(x.c);}
+function s3Row(id,left,sub,right){var x=s3By(id);return '<div class="rr"><div class="rk">'+left+'</div>'+s3Plate(x)+'<div><div class="n1">'+x.n+'</div><div class="n2">'+sub+'</div></div><div class="rt">'+right+'</div></div>';}
+function s3View(){var run=S3.done.length,v=st.s3v||(run?'s':'d'),h='<div class="vc">'+[['s','Standings'],['x','Results'],['r','Schedule'],['d','Drivers']].map(function(b){return '<button data-s3="'+b[0]+'" class="'+(v===b[0]?'on':'')+'">'+b[1]+'</button>';}).join('')+'</div>';
+  if(v==='d'){h+='<div class="sec">Driver entries &middot; '+S3.e.length+' drivers</div>';
+    S3.e.forEach(function(x){h+='<div class="rr"><div class="rk"></div>'+(x.img?'<div class="plate art" style="background-image:url('+x.img+')"></div>':chip(x.c))+'<div><div class="n1">'+x.n+'</div><div class="n2">'+x.t+(x.s?' &middot; '+x.s:'')+'</div></div><div></div></div>';});return h;}
+  if((v==='s'||v==='x')&&!run)return h+'<div class="call"><b>Race 1 &middot; '+S3.r[0]+'</b><br>Not run yet. Points show up here after the first results go in.</div>';
+  if(v==='s'){var lead=S3.st[0].p;h+='<div class="sec">Season 3 standings &middot; after race '+run+'</div>';
+    S3.st.forEach(function(t,i){h+=s3Row(t.id,i+1,t.w+(t.w===1?' win':' wins')+' &middot; '+t.t5+' top 5 &middot; '+t.sp+' stage pts','<div class="rating">'+t.p+'</div><div class="mv">'+(i?'-'+(lead-t.p):'Leader')+'</div>');});return h;}
+  if(v==='x'){var k=Math.min(st.s3n||run,run),r=S3.done[k-1];
+    h+='<div class="vc">'+S3.done.map(function(q){return '<button data-s3n="'+q.n+'" class="'+(q.n===k?'on':'')+'">'+q.n+'</button>';}).join('')+'</div><div class="sec">Race '+k+' &middot; '+r.track+'</div>';
+    if(r.info)h+='<div class="call">'+r.info+(r.vod?'<br><a href="'+r.vod+'" target="_blank" rel="noopener" style="color:#2dd4cc;font-weight:700">Watch the replay</a>':'')+'</div>';
+    r.res.forEach(function(e,i){h+=s3Row(e[0],i+1,(i===0?'&#127937; Winner':'P'+(i+1))+(e[2]?' &middot; +'+e[2]+' stage':'')+(e[3]?' &middot; Most laps led +5':''),'<div class="rating">'+e[1]+'</div>');});return h;}
+  function tb(t,a,b){return '<div class="sec">'+t+'</div><table><tr><th>Race</th><th>Track</th><th>Winner</th></tr>'+S3.r.slice(a,b).map(function(n,i){var k=a+i+1,d=S3.done[k-1];return '<tr><td>'+k+'</td><td>'+n+(k===9?' <small>(unconfirmed)</small>':'')+'</td><td>'+(d?s3By(d.res[0][0]).n:'')+'</td></tr>';}).join('')+'</table>';}
+  return h+tb('Regular season',0,26)+tb('The Chase',26,36);}
+'''
+sub('function histTab(){',js3+'function histTab(){')
+sub("[['career','All-time'],","[['s3','Season 3'],['career','All-time'],")
+sub("if(v==='career'){","if(v==='s3'){h+=s3View();}\n  else if(v==='career'){")
+
+# Season 1 / 2 / 3 picker on the home page
+jsS='''function seasonBar(){var v=st.sn||(S3.done.length?'3':'2');return '<div class="vb">'+['1','2','3'].map(function(s){return '<button data-sn="'+s+'" class="'+(v===s?'on':'')+'">Season '+s+'</button>';}).join('')+'</div>';}
+function s1View(){var h='<div class="sec">Season 1 final standings</div>';
+  HIST.s1Stand.forEach(function(x){h+='<div class="rr" data-car="'+esc(x.pid)+'"><div class="rk">'+x.rank+'</div>'+chip(x.pid)+'<div><div class="n1">'+hName(x.pid)+'</div><div class="n2">'+(x.drove!==x.pid?'drove #'+x.drove+' &middot; ':'')+x.wins+' wins'+(x.type==='chase'?' &middot; Chase':'')+'</div></div><div class="rt"><div class="rating">'+x.pts+'</div></div></div>';});
+  return h+'<div class="sec">Season 1 race winners</div><table><tr><th>Race</th><th>Track</th><th>Winner</th></tr>'+HIST.s1Races.map(function(r){return '<tr data-car="'+esc(r.win)+'"><td>'+r.n+'</td><td>'+esc(r.track)+'</td><td>'+hName(r.win)+'</td></tr>';}).join('')+'</table>';}
+'''
+sub('function render(){',jsS+'function render(){')
+sub("st.tab==='tower'?tower(L):","st.tab==='tower'?seasonBar()+((st.sn||(S3.done.length?'3':'2'))==='1'?s1View():(st.sn||(S3.done.length?'3':'2'))==='3'?s3View():tower(L)):")
+sub("Array.prototype.forEach.call(document.querySelectorAll('[data-hv]'),","var sb=document.getElementById('sub');if(st.tab==='tower'&&st.sn==='1')sb.innerHTML='Season 1 &middot; Final';if(st.tab==='tower'&&(st.sn||(S3.done.length?'3':'2'))==='3')sb.innerHTML='Season 3 &middot; '+(S3.done.length?'Through race '+S3.done.length:'<em>Not started</em>');\n  Array.prototype.forEach.call(document.querySelectorAll('[data-sn]'),function(el){el.addEventListener('click',function(){st.sn=el.getAttribute('data-sn');render();});});\n  Array.prototype.forEach.call(document.querySelectorAll('[data-s3]'),function(el){el.addEventListener('click',function(){st.s3v=el.getAttribute('data-s3');render();});});\n  Array.prototype.forEach.call(document.querySelectorAll('[data-s3n]'),function(el){el.addEventListener('click',function(){st.s3n=+el.getAttribute('data-s3n');render();});});\n  Array.prototype.forEach.call(document.querySelectorAll('[data-hv]'),")
+sub("[['s3','Season 3'],['career','All-time'],['s1','Season 1'],","[['career','All-time'],")
+sub("'<em>Not started</em>');","'<em>Not started</em>');var nl=document.getElementById('nxr');if(nl)nl.style.visibility=(st.tab==='tower'&&((st.sn||(S3.done.length?'3':'2'))==='3'))?'hidden':'';")
+sub("+x.wins+' wins'+(x.type==='chase'","+x.wins+(x.wins===1?' win':' wins')+(x.type==='chase'")
+exec(open('scripts/patch_ovr.py').read())
